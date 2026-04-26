@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TASK-MANAGER</title>
+  <style>
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap");
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans JP","Inter","Segoe UI","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;color:#0f172a;background:#f4f5f7;letter-spacing:.2px;min-height:100vh}
+
+/* ===== HEADER ===== */
+.app-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 28px;background:#0b1220;color:#f8fafc;box-shadow:0 12px 24px rgba(15,23,42,.18)}
+.app-title{font-family:"Montserrat","Segoe UI","Noto Sans JP",sans-serif;font-size:clamp(28px,5vw,64px);font-weight:600;letter-spacing:2.4px;text-transform:uppercase;line-height:1;padding:4px 0}
+.header-stats{font-size:13px;color:#94a3b8;white-space:nowrap}
+
+/* ===== BUTTONS ===== */
+button{border:none;padding:10px 16px;border-radius:6px;background:#e2e8f0;cursor:pointer;font-size:14px;font-family:inherit;transition:transform .08s ease,box-shadow .2s ease}
+button.primary{background:rgba(251,55,133,1);color:#fff}
+button.ghost{background:#f8fafc;border:1px solid #e2e8f0;color:#475569}
+button.danger{background:#cccccc;color:#1f2933}
+button:hover:not(:disabled){transform:translateY(-1px)}
+button:active:not(:disabled){transform:translateY(0)}
+button:disabled{opacity:.6;cursor:not-allowed}
+
+/* ===== MAIN ===== */
+.app-main{padding:24px 28px 48px;max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+
+/* ===== INPUT PANEL ===== */
+.input-panel{background:#fff;border-radius:18px;padding:20px;box-shadow:0 18px 40px rgba(15,23,42,.08);border:1px solid #edf2f7}
+.panel-title{font-weight:600;font-size:15px;color:#0f172a;margin-bottom:14px}
+.input-row{display:flex;gap:8px}
+.input-row input[type="text"]{flex:1;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;font-size:14px;font-family:inherit;background:#fff;transition:border-color .2s,box-shadow .2s}
+.input-row input[type="text"]:focus{outline:none;border-color:#fb3785;box-shadow:0 0 0 3px rgba(251,55,133,.12)}
+.input-row input[type="text"]::placeholder{color:#94a3b8}
+.input-row select{padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;font-size:13px;font-family:inherit;background:#fff;color:#475569;cursor:pointer;outline:none;transition:border-color .2s}
+.input-row select:focus{border-color:#fb3785}
+
+/* ===== FILTER BAR ===== */
+.filter-bar{display:flex;flex-wrap:wrap;gap:6px}
+.filter-tab{padding:6px 16px;border-radius:999px;background:#f8fafc;border:1px solid #e2e8f0;color:#475569;font-size:12px;cursor:pointer;transition:all .2s;font-family:inherit}
+.filter-tab.active{background:#0b1220;color:#fff;border-color:#0b1220;font-weight:600}
+
+/* ===== TASK LIST PANEL ===== */
+.list-panel{background:#fff;border-radius:18px;padding:20px;box-shadow:0 18px 40px rgba(15,23,42,.08);border:1px solid #edf2f7}
+.list-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.list-panel .panel-title{margin-bottom:0}
+.clear-done-btn{font-size:12px;padding:5px 12px}
+
+.task-list{display:flex;flex-direction:column;gap:8px}
+
+.empty-state{padding:32px;text-align:center;color:#94a3b8;font-size:14px}
+
+.task-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #eef2f7;border-radius:12px;background:#fff;transition:box-shadow .2s,transform .08s,opacity .2s;cursor:default}
+.task-item:hover{box-shadow:0 6px 12px rgba(15,23,42,.08);transform:translateY(-1px)}
+.task-item.done{opacity:.45}
+
+.task-item input[type="checkbox"]{width:16px;height:16px;accent-color:rgba(251,55,133,1);cursor:pointer;flex-shrink:0}
+
+.task-text{flex:1;font-size:14px;word-break:break-word}
+.task-item.done .task-text{text-decoration:line-through;color:#94a3b8}
+
+.category-badge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+
+.btn-delete{background:none;border:none;padding:0 4px;color:#cbd5e1;font-size:16px;cursor:pointer;transition:color .2s;flex-shrink:0;line-height:1;border-radius:4px}
+.btn-delete:hover{color:rgba(251,55,133,1);transform:none}
+
+/* ===== CATEGORY COLORS ===== */
+.badge-家事   {color:#fb3785;background:rgba(251,55,133,.1)}
+.badge-買い物  {color:#f59e0b;background:rgba(245,158,11,.1)}
+.badge-育児   {color:#10b981;background:rgba(16,185,129,.1)}
+.badge-仕事   {color:#6366f1;background:rgba(99,102,241,.1)}
+.badge-その他  {color:#64748b;background:rgba(100,116,139,.1)}
+
+/* ===== FOOTER ===== */
+.app-footer{text-align:center;padding:8px 0 32px;font-size:12px;color:#cbd5e1}
+
+@media(max-width:600px){
+  .app-header{padding:16px 16px}
+  .app-main{padding:16px 12px 48px}
+}
+  </style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-title">TASK-MANAGER</div>
+  <div id="headerStats" class="header-stats"></div>
+</header>
+
+<main class="app-main">
+
+  <div class="input-panel">
+    <div class="panel-title">タスクを追加</div>
+    <div class="input-row">
+      <input type="text" id="taskInput" placeholder="タスクを入力..." maxlength="80">
+      <select id="catSelect"></select>
+      <button class="primary" onclick="addTask()">追加</button>
+    </div>
+  </div>
+
+  <div class="filter-bar" id="filterBar"></div>
+
+  <div class="list-panel">
+    <div class="list-header">
+      <div class="panel-title">タスク一覧</div>
+      <button class="ghost clear-done-btn" onclick="clearDone()">完了済みを削除</button>
+    </div>
+    <div class="task-list" id="taskList"></div>
+  </div>
+
+</main>
+
+<footer class="app-footer">タスクはブラウザに自動保存されます</footer>
+
+<script>
+const CATEGORIES = [
+  { name:'家事',  color:'#fb3785', bg:'rgba(251,55,133,.1)'  },
+  { name:'買い物',color:'#f59e0b', bg:'rgba(245,158,11,.1)'  },
+  { name:'育児',  color:'#10b981', bg:'rgba(16,185,129,.1)'  },
+  { name:'仕事',  color:'#6366f1', bg:'rgba(99,102,241,.1)'  },
+  { name:'その他',color:'#64748b', bg:'rgba(100,116,139,.1)' },
+];
+
+let tasks = [];
+let filter = 'all';
+
+function save() { localStorage.setItem('hometasks', JSON.stringify(tasks)); }
+
+function load() {
+  try { tasks = JSON.parse(localStorage.getItem('hometasks')) || []; }
+  catch(e) { tasks = []; }
+}
+
+function catInfo(name) {
+  return CATEGORIES.find(c => c.name === name) || CATEGORIES[CATEGORIES.length - 1];
+}
+
+function addTask() {
+  const input = document.getElementById('taskInput');
+  const text = input.value.trim();
+  if (!text) { input.focus(); return; }
+  const category = document.getElementById('catSelect').value;
+  tasks.unshift({ id: Date.now(), text, category, done: false });
+  input.value = '';
+  input.focus();
+  save();
+  render();
+}
+
+function deleteTask(id) {
+  tasks = tasks.filter(t => t.id !== id);
+  save();
+  render();
+}
+
+function toggleDone(id) {
+  const t = tasks.find(t => t.id === id);
+  if (t) { t.done = !t.done; save(); render(); }
+}
+
+function clearDone() {
+  tasks = tasks.filter(t => !t.done);
+  save();
+  render();
+}
+
+function setFilter(cat) {
+  filter = cat;
+  render();
+}
+
+function render() {
+  renderFilterBar();
+  renderTasks();
+  renderHeaderStats();
+}
+
+function renderFilterBar() {
+  const bar = document.getElementById('filterBar');
+  const btns = [
+    `<button class="filter-tab ${filter==='all'?'active':''}" onclick="setFilter('all')">すべて (${tasks.length})</button>`
+  ];
+  CATEGORIES.forEach(c => {
+    const count = tasks.filter(t => t.category === c.name).length;
+    if (count === 0) return;
+    btns.push(`<button class="filter-tab ${filter===c.name?'active':''}" onclick="setFilter('${c.name}')">${c.name} (${count})</button>`);
+  });
+  bar.innerHTML = btns.join('');
+}
+
+function renderTasks() {
+  const list = document.getElementById('taskList');
+  const visible = filter === 'all' ? tasks : tasks.filter(t => t.category === filter);
+  if (visible.length === 0) {
+    list.innerHTML = `<div class="empty-state">${tasks.length === 0 ? 'タスクがありません。上のフォームから追加してください。' : 'このカテゴリにタスクはありません。'}</div>`;
+    return;
+  }
+  list.innerHTML = visible.map(t => {
+    const ci = catInfo(t.category);
+    const badgeClass = 'category-badge badge-' + t.category;
+    return `
+      <div class="task-item ${t.done?'done':''}">
+        <input type="checkbox" ${t.done?'checked':''} onchange="toggleDone(${t.id})">
+        <span class="task-text">${escHtml(t.text)}</span>
+        <span class="${badgeClass}" style="color:${ci.color};background:${ci.bg}">${escHtml(t.category)}</span>
+        <button class="btn-delete" onclick="deleteTask(${t.id})" title="削除">✕</button>
+      </div>`;
+  }).join('');
+}
+
+function renderHeaderStats() {
+  const done = tasks.filter(t => t.done).length;
+  const total = tasks.length;
+  document.getElementById('headerStats').textContent =
+    total === 0 ? '' : `完了 ${done} / ${total}`;
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// Build category select
+const sel = document.getElementById('catSelect');
+CATEGORIES.forEach(c => {
+  const opt = document.createElement('option');
+  opt.value = c.name;
+  opt.textContent = c.name;
+  sel.appendChild(opt);
+});
+
+document.getElementById('taskInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') addTask();
+});
+
+load();
+render();
+</script>
+</body>
+</html>

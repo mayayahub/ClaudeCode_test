@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(npm start *)",
+      "Bash(curl -L https://raw.githubusercontent.com/takpfive/claude-code-course-materials-2026-04/main/Skills/pptx_michikusa/__TRACKED_VAR__ -o /c/Users/mnanr/OneDrive/デスクトップ/ClaudeCode_test/pptx_michikusa/__TRACKED_VAR__)",
+      "Bash(tasklist /fi \"imagename eq electron.exe\")",
+      "Bash(tasklist)",
+      "Bash(findstr -i electron)",
+      "PowerShell(Get-Process | Where-Object { $_.Name -match \"electron|clawd|node\" } | Select-Object Name, Id, CPU)"
+    ]
+  }
+}
